@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOLLYCHRIST AI</title>
+<style>
+body{background:#000;color:#fff;font-family:Arial;margin:0;padding:20px;text-align:center}
+h1{color:gold;letter-spacing:2px}
+#chat{max-width:500px;margin:20px auto;text-align:left;height:350px;overflow-y:auto;border:1px solid gold;border-radius:15px;padding:15px}
+.moi{color:gold;margin:10px 0}
+.holly{color:#fff;margin:10px 0}
+input{width:70%;padding:12px;border-radius:20px;border:1px solid gold;background:#111;color:#fff}
+button{padding:12px 20px;border-radius:20px;border:none;background:gold;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>👑 HOLLYCHRIST AI</h1>
+<p>Ton studio créatif intelligent</p>
+<div id="chat"><p class="holly"><b>Holly AI :</b> Salut roi, je suis Holly AI. Parle-moi 👑</p></div>
+<input id="message" placeholder="Écris ton message...">
+<button onclick="envoyer()">Envoyer</button>
+
+<script>
+async function envoyer(){
+  let input=document.getElementById("message");
+  let msg=input.value.trim();
+  if(!msg) return;
+  let chat=document.getElementById("chat");
+  chat.innerHTML+="<p class='moi'><b>Toi :</b> "+msg+"</p>";
+  chat.innerHTML+="<p class='holly' id='attente'><b>Holly AI :</b> Je réfléchis...</p>";
+  input.value="";
+  chat.scrollTop=chat.scrollHeight;
+  try{
+    let prompt="Tu es Holly AI, assistant de hollychrist, artiste de Bunia. Réponds en français simple, court et sympa. Question : "+msg;
+    let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
+    let texte=await r.text();
+    if(texte.includes("limit")||texte.includes("402")) texte="Mon cerveau est fatigué, réessaie dans 1 minute 👑";
+    document.getElementById("attente").innerHTML="<b>Holly AI :</b> "+texte;
+    document.getElementById("attente").id="";
+  }catch(e){
+    document.getElementById("attente").innerHTML="<b>Holly AI :</b> Pas de connexion, réessaie 👑";
+  }
+  chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
